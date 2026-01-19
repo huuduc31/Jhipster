@@ -1,0 +1,21 @@
+entity Author {
+  name String required,
+  nationality String
+}
+
+entity Book {
+  title String required minlength(2),
+  publishYear Integer min(1900),
+  price BigDecimal min(0)
+}
+
+relationship ManyToOne {
+  Book{author} to Author
+}
+
+relationship OneToMany {
+  Author{books} to Book
+}
+
+paginate Author with pagination
+paginate Book with pagination
